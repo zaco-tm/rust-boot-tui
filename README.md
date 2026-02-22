@@ -62,12 +62,12 @@ To automatically launch Rust Boot TUI when opening a new terminal session:
    ```bash
    # Auto-launch Rust Boot TUI
    if [ -t 1 ]; then
-       /path/to/rust-boot-tui/target/release/rust-boot-tui
+       ~/.cargo/bin/rust-boot-tui
        exit
    fi
    ```
 
-   Replace `/path/to/rust-boot-tui` with the actual path (e.g., `~/Dev/QwenCode/Rust\ Boot\ TUI`).
+   This assumes you installed the binary via `cargo install --path .`. Adjust the path if you installed it elsewhere.
 
 3. **Reload your shell config:**
 

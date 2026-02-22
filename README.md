@@ -45,6 +45,40 @@ cargo run --release
 | `Enter` / `l` | Launch selected app |
 | `q` | Quit |
 
+## Auto-Launch on Terminal Start
+
+To automatically launch Rust Boot TUI when opening a new terminal session:
+
+### Ghostty + zsh (macOS)
+
+1. **Add the launch command to your zsh config:**
+
+   ```bash
+   nano ~/.zshrc
+   ```
+
+2. **Append the following lines:**
+
+   ```bash
+   # Auto-launch Rust Boot TUI
+   if [ -t 1 ]; then
+       /path/to/rust-boot-tui/target/release/rust-boot-tui
+       exit
+   fi
+   ```
+
+   Replace `/path/to/rust-boot-tui` with the actual path (e.g., `~/Dev/QwenCode/Rust\ Boot\ TUI`).
+
+3. **Reload your shell config:**
+
+   ```bash
+   source ~/.zshrc
+   ```
+
+Now Rust Boot TUI will launch automatically whenever you open a new Ghostty terminal window.
+
+> **Tip:** To temporarily bypass auto-launch, hold a modifier key while opening the terminal, or comment out the lines in `~/.zshrc`.
+
 ## Customization
 
 Edit `src/main.rs` to change the apps. Find the `App::new()` function:
